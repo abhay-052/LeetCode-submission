@@ -2,22 +2,11 @@ class Solution {
 public:
     int minOperations(string s) {
         int n=s.length();
-        vector<bool> v(26,false);
+        char c=123;
         for(int i=0;i<n;i++){
-            if(v[s[i]-'a']==false) v[s[i]-'a']=true;
+            if(s[i]=='a')continue;
+            c=min(c,s[i]);
         }
-        int ans=0,a=0;
-        for(int i=1;i<26;i++){
-            if(v[i]==true&&a==0){
-                a=i;
-            }
-            if(v[i]==true){
-                ans+=i-a;
-                a=i;
-            }
-        }
-        if(a==0) return a;
-        ans+=26-a;
-        return ans;
+        return 'a'-c+26;
     }
 };
